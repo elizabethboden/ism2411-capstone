@@ -31,5 +31,43 @@ print(df.describe())
 # 4. Amount is stored as text instead of a numeric value.
 # 5. Days To Pay has an unusually high maximum values of 9999. 
 
+# ── 2. CLEAN ──────────────────────────────────────────────────
 
+# Standardize column names
+df.columns = df.columns.str.lower().str.replace(" ", "_")
+
+# Drop rows missing essential identifiers
+# Reason: an invoice date is needed to track when the expense occurred
+df = df.dropna(subset=["invoice_date"])
+
+# Parse invoice_date — coerce bad dates to NaT
+df["invoice_date"] = pd.to_datetime(df["invoice_date"], errors="coerce")
+
+# Fix amount: strip "$" and ",", convert to float
+df["amount"] = df["amount"].str.replace("$", "", regex=False)
+df["amount"] = df["amount"].str.replace(",", "", regex=False).astype(float)
+df["amount"] = pd.to_numeric(df["amount"], errors="coerce")
+
+# Keep negative amounts
+# Reason: negative amounts represent credit memos from vendors and are valid accounting records
+
+# Remove impossible Days To Pay values
+# Reason: 9999 days to pay is an unrealistic payment time 
+df = df[df["days_to_pay"] != 9999]
+
+# Fill missing Days To Pay with median 
+# Reason: the median is less affected by unusually high payment times
+df["days_to_pay"] = df["days_to_pay"].fillna(df["days_to_pay"].median())
+
+# Fix category typos: case and spaces first, then the misspellings
+# that value_counts() shows
+df["expense_category"] = df["expense_category"].str.strip().str.title()
+print(df["expense_category"].value_counts()) # spot the misspellings
+df["expense_category"] = df["expense_category"].replace(
+    {"Office Suplies": "Office Supplies", "Sofware": "Software"}
+)
+
+# Remove duplicates
+df = df.drop_duplicates()
+print("Clean shape:", df.shape)
 
