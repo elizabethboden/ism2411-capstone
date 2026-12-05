@@ -118,3 +118,23 @@ plt.ylabel("Total Amount ($)")
 plt.tight_layout()
 plt.savefig("charts/total_spending_by_vendor.png", dpi=150, bbox_inches="tight")
 plt.show()
+
+# Ledgerly Cloud had the highest total spending at $3,338,853.96, while Keystone Print Shop had the lowest at $75,942.65.
+
+# ── 7. BUSINESS QUESTION 3 ────────────────────────────────────
+# Which quarters have the highest and lowest company spending?
+
+quarterly_spending = df.groupby("quarter")["amount"].sum()
+
+print("\nTotal spending by quarter:")
+print(quarterly_spending)
+
+quarterly_spending.plot(kind="bar")
+plt.title("Total Spending by Quarter")
+plt.xlabel("Quarter")
+plt.ylabel("Total Amount ($)")
+plt.tight_layout()
+plt.savefig("charts/quarterly_spending.png", dpi=150, bbox_inches="tight")
+plt.show()
+
+# Spending was highest in Quarter 1 at $5,928,711.32 and lowest in Quarter 3 at $4,109,625.22
