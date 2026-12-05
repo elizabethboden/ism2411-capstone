@@ -71,3 +71,7 @@ df["expense_category"] = df["expense_category"].replace(
 df = df.drop_duplicates()
 print("Clean shape:", df.shape)
 
+# ── 3. DERIVED COLUMNS ────────────────────────────────────────
+df["payment_difference"] = df["days_to_pay"] - df["payment_terms"].str.replace("Net ", "", regex=False).astype(int)
+df["month"] = df["invoice_date"].dt.month
+df["quarter"] = df["invoice_date"].dt.quarter
