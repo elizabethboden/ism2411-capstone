@@ -102,4 +102,19 @@ plt.savefig("charts/late_payments_by_category.png", dpi=150, bbox_inches="tight"
 
 # Travel had the most late payments with 411, while Consulting had the fewest with 121.
 
+# ── 6. BUSINESS QUESTION 2 ────────────────────────────────────
+# Which vendors recieve the largest share of company spending? 
 
+vendor_spending = df.groupby("vendor")["amount"].sum().sort_values(ascending=False)
+vendor_spending = vendor_spending.sort_values(ascending=False)
+
+print("\nSpending by vendor:")
+print(vendor_spending)
+
+vendor_spending.plot(kind="bar")
+plt.title("Total Spending by Vendor")
+plt.xlabel("Vendor")
+plt.ylabel("Total Amount ($)")
+plt.tight_layout()
+plt.savefig("charts/total_spending_by_vendor.png", dpi=150, bbox_inches="tight")
+plt.show()
