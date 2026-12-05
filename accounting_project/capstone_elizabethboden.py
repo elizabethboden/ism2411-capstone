@@ -81,3 +81,25 @@ print("\nDescriptive stats (clean):")
 print(df.describe())
 print("\nAmount by department:")
 print(df.groupby("department")["amount"].sum().sort_values(ascending=False))
+
+# ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
+# Which expense categories have the most late payments?
+
+df["paid_late"] = df["payment_difference"] > 0
+
+late_by_category = df.groupby("expense_category")["paid_late"].sum()
+late_by_category = late_by_category.sort_values(ascending=False)
+
+print("\nLate payments by expense category:")
+print(late_by_category)
+
+late_by_category.plot(kind="bar")
+plt.title("Late Payments by Expense Category")
+plt.xlabel("Expense Category")
+plt.ylabel("Number of Late Payments")
+plt.tight_layout()
+plt.savefig("charts/late_payments_by_category.png", dpi=150, bbox_inches="tight")
+
+# Travel had the most late payments with 411, while Consulting had the fewest with 121.
+
+
