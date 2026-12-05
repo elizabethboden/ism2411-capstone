@@ -4,11 +4,12 @@ Author: Elizabeth Boden
 Date:  12/6/26 
 
 Business Questions:
-  1. [Your question 1]
-  2. [Your question 2]
-  3. [Your question 3]
+  1. Which expense categories have the most late payments?
+  2. Which vendors recieve the largest share of company spending?
+  3. Which quarters have the highest and lowest company spending?
+  4. Which vendors get paid late most often?
 
-AI Disclosure: [What, if anything, you used AI for]
+AI Disclosure: AI USE: Explainer (asked about how to save a chart as a PNG file)
 """
 
 import pandas as pd
@@ -138,3 +139,21 @@ plt.savefig("charts/quarterly_spending.png", dpi=150, bbox_inches="tight")
 plt.show()
 
 # Spending was highest in Quarter 1 at $5,928,711.32 and lowest in Quarter 3 at $4,109,625.22
+
+# ── 8. BUSINESS QUESTION 4 ────────────────────────────────────
+# Which vendors get paid late most often?
+
+late_by_vendor = df.groupby("vendor")["paid_late"].sum()
+late_by_vendor = late_by_vendor.sort_values(ascending=False)
+
+print("\nLate payments by vendor:")
+print(late_by_vendor)
+
+late_by_vendor.plot(kind="bar")
+plt.title("Late Payments by Vendor")
+plt.xlabel("Vendor")
+plt.ylabel("Number of Late Payments")
+plt.tight_layout()
+plt.savefig("charts/late_payments_by_vendor.png", dpi=150, bbox_inches="tight")
+plt.show()  
+
