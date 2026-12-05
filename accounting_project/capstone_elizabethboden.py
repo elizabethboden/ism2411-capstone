@@ -75,3 +75,9 @@ print("Clean shape:", df.shape)
 df["payment_difference"] = df["days_to_pay"] - df["payment_terms"].str.replace("Net ", "", regex=False).astype(int)
 df["month"] = df["invoice_date"].dt.month
 df["quarter"] = df["invoice_date"].dt.quarter
+
+# ── 4. DESCRIPTIVE SUMMARY ───────────────────────────────────
+print("\nDescriptive stats (clean):")
+print(df.describe())
+print("\nAmount by department:")
+print(df.groupby("department")["amount"].sum().sort_values(ascending=False))
