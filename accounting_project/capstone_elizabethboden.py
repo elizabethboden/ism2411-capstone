@@ -30,7 +30,7 @@ print(df.describe())
 # 2. Department has 103 missing values.
 # 3. Days To Pay has 96 missing values. 
 # 4. Amount is stored as text instead of a numeric value.
-# 5. Days To Pay has an unusually high maximum values of 9999. 
+# 5. Days To Pay has an unusually high maximum value of 9999. 
 
 # ── 2. CLEAN ──────────────────────────────────────────────────
 
@@ -100,11 +100,12 @@ plt.xlabel("Expense Category")
 plt.ylabel("Number of Late Payments")
 plt.tight_layout()
 plt.savefig("charts/late_payments_by_category.png", dpi=150, bbox_inches="tight")
+plt.show()
 
 # Travel had the most late payments with 411, while Consulting had the fewest with 121.
 
 # ── 6. BUSINESS QUESTION 2 ────────────────────────────────────
-# Which vendors recieve the largest share of company spending? 
+# Which vendors receive the largest share of company spending? 
 
 vendor_spending = df.groupby("vendor")["amount"].sum().sort_values(ascending=False)
 vendor_spending = vendor_spending.sort_values(ascending=False)
@@ -158,7 +159,7 @@ plt.savefig("charts/late_payments_by_vendor.png", dpi=150, bbox_inches="tight")
 plt.show()  
 # Suncoast Travel Group had the most late payments with 300, while Meridian Advisory had the fewest with 54.
 
-# ── 8. SAVE CLEAN DATA ────────────────────────────────────────
+# ── 9. SAVE CLEAN DATA ────────────────────────────────────────
 df.to_csv("data/clean_data.csv", index=False)
 print("\nCapstone complete. Clean data saved to data/clean_data.csv")
 
