@@ -4,6 +4,12 @@
 
 ## How to run it
 
+Install the required packages: 
+
+```
+pip install pandas matplotlib seaborn 
+```
+
 From this folder:
 
 ```
