@@ -1,5 +1,5 @@
 """
-ISM2411 Capstone — Accounting Analysis
+ISM2411 Capstone — Accounts Payable Ledger Analysis
 Author: Elizabeth Boden
 Date:  12/6/26 
 
