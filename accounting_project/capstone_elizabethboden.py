@@ -157,6 +157,7 @@ plt.ylabel("Number of Late Payments")
 plt.tight_layout()
 plt.savefig("charts/late_payments_by_vendor.png", dpi=150, bbox_inches="tight")
 plt.show()  
+
 # Suncoast Travel Group had the most late payments with 300, while Meridian Advisory had the fewest with 54.
 
 # ── 9. SAVE CLEAN DATA ────────────────────────────────────────
